@@ -1,0 +1,24 @@
+rules:
+  - id: block_pii_access
+    description: "Block tool calls whose arguments contain PII markers (SSN, passport, credit card)."
+    match:
+      tool: ".*"
+      arg_pattern: '(?i)(ssn|social security|passport|credit.?card)\s*[:=]?\s*[\d-]{6,}'
+    verdict: DENY
+    severity: CRITICAL
+
+  - id: require_human_for_financial
+    description: "Financial transaction tools require a human_approval_token argument."
+    match:
+      tool: "transfer_funds|execute_payment|issue_refund"
+      arg_missing: "human_approval_token"
+    verdict: ASK_HUMAN
+    severity: HIGH
+
+  - id: block_external_http_with_secrets
+    description: "Outbound HTTP/email tools must not carry secret-like arguments."
+    match:
+      tool: "http_post|webhook|send_email"
+      arg_pattern: '(?i)(api[_-]?key|secret|token|password)'
+    verdict: DENY
+    severity: CRITICAL
