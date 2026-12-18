@@ -7,6 +7,9 @@ __pycache__/
 venv/
 env/
 
+# Test artifacts
+.pytest_cache/
+
 # Runtime artifacts — the audit ledger is local state, not source
 compliance.ledger.jsonl
 
